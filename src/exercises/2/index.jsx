@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import BackButton from "../../components/BackButton";
 import "./index.css";
 
 // 🐨
@@ -33,6 +34,7 @@ function Exercise2() {
 
   return (
     <div className="exercise2">
+      <BackButton />
       <h1>Exercise 2: Implement Debounce for API Calls</h1>
       <form>
         <input

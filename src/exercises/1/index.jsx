@@ -1,4 +1,5 @@
 import { useState } from "react";
+import BackButton from "../../components/BackButton";
 import "./index.css";
 
 // 🐨
@@ -21,6 +22,7 @@ function Exercise1() {
 
   return (
     <div className="exercise1">
+      <BackButton />
       <h1>Exercise 1: Fix the Likes Counter</h1>
       <div>
         <button onClick={handleOnLike}>
