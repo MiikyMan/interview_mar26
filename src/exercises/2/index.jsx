@@ -9,7 +9,7 @@ function Exercise2() {
   const [query, setQuery] = useState("");
   const [apiLog, setApiLog] = useState([]);
   const [status, setStatus] = useState("");
-
+  
   useEffect(() => {
     async function callApi() {
       setApiLog([...apiLog, query]);
@@ -20,9 +20,15 @@ function Exercise2() {
       setStatus("");
     }
 
-    if (!query) return;
+    // สร้าง timer หน่วงเวลา 500ms ก่อนเรียก API
+    const timer = setTimeout(() => {
+      if (!query) return;
+      callApi();
+    }, 500);
 
-    callApi();
+    // ล้าง timer ถ้า query เปลี่ยนก่อนครบ 500ms
+    return () => clearTimeout(timer);
+
   }, [query]);
 
   return (
