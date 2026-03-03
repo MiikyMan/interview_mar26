@@ -11,8 +11,12 @@ function Exercise1() {
   const [likes, setLikes] = useState(0);
 
   function handleOnLike() {
-    setIsLike(!isLike);
-    setLikes((prev) => prev + (isLike ? 1 : -1));
+    setIsLike((prevIsLike) => { // prevIsLike = ค่าก่อน toggle
+      // ก่อน toggle ค่า isLike เราต้องอัพเดตจำนวน likes โดยดูจากค่า prevIsLike
+      setLikes((prevLikes) => prevLikes + (prevIsLike ? -1 : 1));
+      // จากนั้นจึง toggle ค่า isLike
+      return !prevIsLike; 
+    });
   }
 
   return (
