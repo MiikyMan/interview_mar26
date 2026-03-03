@@ -6,9 +6,9 @@ import "./index.css";
 
 function Exercise3() {
   const [shopingCart, setShoppingCart] = useState([
-    { id: 1, product: "Sock", price: 250 },
-    { id: 2, product: "Racket", price: 8000 },
-    { id: 3, product: "T-shirt", price: 3000 },
+    { id: 1, product: "Sock", price: 250},
+    { id: 2, product: "Racket", price: 8000},
+    { id: 3, product: "T-shirt", price: 3000},
   ]);
   return (
     <div>
@@ -42,8 +42,8 @@ function Exercise3() {
 }
 
 function Total({ price }) {
-  const [totalPrice, setTotalPrice] = useState(price);
-  return <div>Total Price: ฿{totalPrice}</div>;
+  // ไม่ต้องใช้ useState เพราะ price คำนวณมาจาก props ที่ส่งเข้ามาแล้ว
+  return <div>Total Price: ฿{price}</div>;
 }
 
 export default Exercise3;
